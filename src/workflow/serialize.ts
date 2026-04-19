@@ -28,7 +28,8 @@ export function orderedSteps(nodes: Node<WorkflowNodeData>[], edges: Edge[]) {
     const title = (node.data as any)?.title
     steps.push({ nodeId: node.id, nodeType: node.type, title })
 
-    const nexts = out.get(cur) ?? []
+    // const nexts = out.get(cur) ?? []
+    const nexts: string[] = out.get(cur) ?? []   
     cur = nexts[0]
   }
 
